@@ -1,13 +1,21 @@
 # Developing for/with **_GrapeVine_** 
 
-## Install Clojure
-For example using Homebrew
-
-## IDE
-Any IDE will work but I like to use [Calva](https://calva.io), which is a plugin to [VSCode](https://code.visualstudio.com).
-
 ## Install neo4j
-For example using Homebrew. The current version of GrapeVine supports neo4j 5 (version 5.7)
+### Alternative 1: using Docker
+This is perhaps the easiest way to get going. However, it may have some performance penalties to run neo4j in a container.
+
+If you want to go this route, you need Docker, of course. 
+
+The current version of GrapeVine has been upgraded to support neo4j 5 (currently in version 5.7). _(Note: Cypher syntax changes between Neo4J 5 and 4 mean that the latest version of GrapeVine is no longer compatible with Neo4J 4.)_
+
+The following command should do the trick. It configures Neo4J with the APOC plugin and also gives it some good heap memory. (add more if available to run more massive graph transformations)
+
+```
+docker run --name neo4j -p 7474:7474 -p 7687:7687 -d -v $HOME/neo4j/data:/data -v $HOME/neo4j/logs:/logs -v $HOME/neo4j/import:/var/lib/neo4j/import -v $HOME/neo4j/plugins:/plugins -e NEO4J_PLUGINS=\[\"apoc\"\] -e NEO4J_apoc_export_file_enabled=true -e NEO4J_AUTH=none -e NEO4J_apoc_import_file_use__neo4j__config=true -e NEO4J_apoc_import_file_enabled=true -e NEO4J_dbms_cypher_lenient__create__relationship=true -e NEO4J_server_memory_heap_max__size=16G  neo4j:5.7
+```
+### Alternative 2: On bare metal
+
+Install neo4j using a package manager (like homebrew) or download the tarball from the neo4j download site
 
 ### Configure neo4j.conf
 
@@ -28,7 +36,7 @@ apoc.import.file.use_neo4j_config=true
 apoc.import.file.enabled=true
 ``` 
 
-# Start Neo4J
+## Start Neo4J
 
 * `$NEO4JHOME/bin/neo4j-admin server console`
 
@@ -37,4 +45,15 @@ If neo4j fails to start, complaining about unknown settings in neo4j.conf (which
 * You should be able to login without authentication using the [neo4j browser](http://localhost:7474/browser/)
 
 * You can also start neo4j as a background service, for example with `brew services restart neo4j`. However, the nice thing about starting neo4j console in the foreground is that you can observe error messages and warnings in the terminal window as they appear
+
+## Install Clojure
+Package managers like Homebrew make this easy (but you can also do this manually)
+
+## IDE
+Any IDE will work but I like to use [Calva](https://calva.io), which is a plugin to [VSCode](https://code.visualstudio.com)
+
+## Clone the Grape project from Github
+
+## `lein run` in the Grape directory and then open the worksheet (or tutorial) in the browser
+
 
