@@ -54,6 +54,8 @@ Any IDE will work but I like to use [Calva](https://calva.io), which is a plugin
 
 ## Clone the Grape project from Github
 
-## `lein run` in the Grape directory and then open the worksheet (or tutorial) in the browser
+## Run grapevine
+
+* `lein run` in the Grape directory and then open the worksheet (or tutorial) in the browser
 
 
