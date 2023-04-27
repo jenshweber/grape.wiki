@@ -36,3 +36,5 @@ If neo4j fails to start, complaining about unknown settings in neo4j.conf (which
 
 * You should be able to login without authentication using the [neo4j browser](http://localhost:7474/browser/)
 
+* You can also start neo4j as a background service, for example with `brew services restart neo4j`. However, the nice thing about starting neo4j console in the foreground is that you can observe error messages and warnings in the terminal window as they appear
+
