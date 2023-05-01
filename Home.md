@@ -22,7 +22,7 @@ Install neo4j using a package manager (like homebrew) or download the tarball fr
 * locate neo4j.conf in the neo4j home directory (called $NEO4JHOME below). 
 * If you installed neo4j with homebrew, it $NEO4JHOME is likely  /usr/local/Cellar/neo4j/5.7.0/
 * neo4j.conf then is likely in $NEO4JHOME/libexec/conf
-* Give neo4j more heap space: `server.memory.pagecache.size=16G` (at least 8G or more, if available)
+* Give neo4j more heap space: `server.memory.heap.max_size=12G` (at least 8G or more, if available)
 * add the following setting `dbms.cypher.lenient_create_relationship=true`
 * disable authentication (makes things easier for local dev): `dbms.security.auth_enabled=false`. If you want authentication, then set the password for user 'neo4j' to 'grape' (or change the password in the grapevine code.
 
