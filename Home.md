@@ -65,4 +65,6 @@ Package managers like Homebrew make this easy (but you can also do this manually
 ## IDE
 Any IDE will work but I like to use [Calva](https://calva.io), which is a plugin to [VSCode](https://code.visualstudio.com)
 
+* to connect to the (remote) REPL from within the IDE, use `Calva: Start or Connect to a Clojure REPL` (ctrl-cmd-C, ctrl-cmd-R) or choose the command from the VS Code command menu (shift-command-P), then select `Connect to a running REPL, not in your project`, followed by `Leiningen`.
+
 
